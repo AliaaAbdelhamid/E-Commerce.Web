@@ -1,0 +1,14 @@
+﻿using Shared.DataTransferObjects.BasketDTos;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ServicesAbstraction
+{
+    public interface IPaymentService
+    {
+        Task<BasketDTo> CreateOrUpdatePaymentIntent(string BasketId);
+    }
+}

@@ -1,0 +1,21 @@
+﻿
+namespace Persistence.Data.Configurations
+{
+	public class ProductConfigurations : IEntityTypeConfiguration<Product>
+	{
+		public void Configure(EntityTypeBuilder<Product> builder)
+		{
+			builder.HasOne(P => P.ProductType)
+				.WithMany()
+				.HasForeignKey(P => P.TypeId);
+
+			builder.HasOne(P => P.ProductBrand)
+				.WithMany()
+				.HasForeignKey(P => P.BrandId);
+
+			builder.Property(P => P.Price)
+				.HasColumnType("decimal(10,2)");
+		}
+
+	}
+}
